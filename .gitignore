@@ -1,0 +1,26 @@
+# Node modules
+node_modules/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# Environment variables
+.env
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Database files (si tu as des dumps locaux)
+*.sqlite
+*.sqlite3
+
+# Build / production
+dist/
+build/
+
+# IDE / editor
+.vscode/
+.idea/
