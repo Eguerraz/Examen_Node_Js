@@ -37,7 +37,7 @@ Product.belongsToMany(Tag, { through: 'ProductTags' });
 Tag.belongsToMany(Product, { through: 'ProductTags' });
 
 // Synchronisation automatique
-sequelize.sync({ alter: true });
+sequelize.sync({ alter: false });
 
 module.exports = {
     'User': User,

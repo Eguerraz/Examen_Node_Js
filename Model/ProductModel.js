@@ -7,7 +7,7 @@ const Product = sequelize.define('Product', {
   description: { type: DataTypes.TEXT, allowNull: true },
   stock: { type: DataTypes.INTEGER, allowNull: false, defaultValue: 0 }
 }, { 
-  timestamps: true,       // créé createdAt et updatedAt
+  timestamps: false,       // créé createdAt et updatedAt
   freezeTableName: true   // le nom exact de la table sera "Product"
 });
 
