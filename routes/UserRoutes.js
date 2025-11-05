@@ -28,7 +28,7 @@ router.get('/', authenticate, async function(req, res, next) {
 module.exports = router;
 
 
-// POST create a new user (visitor/client)
+// POST qui crer un nouvel utilisateur (visitor/client)
 router.post('/', async function(req, res) {
     const { email, password, name } = req.body;
 
@@ -72,10 +72,9 @@ router.post('/', async function(req, res) {
 });
 
 
+
+// POST — Login utilisateur et génération du JWT
 router.post('/login', async (req, res) => {
-    // Vérifier que le compte existe
-    // OK => status 200
-    // NOK => status 403
 
     const { email, password } = req.body;
 

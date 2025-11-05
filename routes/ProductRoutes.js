@@ -1,13 +1,12 @@
 var express = require('express');
 var router = express.Router();
-const { Product, Tag } = require('../Model'); // <-- assure-toi que ça pointe vers tes bons modèles
+const { Product, Tag } = require('../Model'); 
 
 // GET /products — liste des produits (visiteurs et admin)
 router.get('/', async (req, res) => {
     try {
         console.log("Route /products appelée");
 
-        // Testons d’abord la connexion
         await Product.sequelize.authenticate();
         console.log("Connecté à la base de données");
         // On récupère tous les produits + leurs tags
@@ -27,7 +26,7 @@ router.get('/', async (req, res) => {
 router.post('/', async (req, res) => {
     const { title, price, description, stock, tags } = req.body;
 
-    // Vérifications basiques
+    // Vérifications 
     if (!title || !price || stock == null) {
         return res.status(400).json({ error: 'Title, price et stock sont requis.' });
     }
@@ -84,7 +83,7 @@ router.put('/:id', async (req, res) => {
             const tagInstances = await Promise.all(
                 tags.map(name => Tag.findOrCreate({ where: { name } }))
             );
-            await product.setTags(tagInstances.map(t => t[0])); // remplace les tags existants
+            await product.setTags(tagInstances.map(t => t[0])); 
         }
 
         res.json({

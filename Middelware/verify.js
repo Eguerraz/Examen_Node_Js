@@ -1,11 +1,15 @@
+//import des modules
 const jwt = require('jsonwebtoken');
 const { User } = require('../Model')
+
+
 
 function raise403(res,){
     res.status(403);
     res.json({error: "JWT Token required"});
 }
 
+// Middleware pour authentifier les utilisateurs via JWT
 async function authenticate(req, res, next){
     const bearer = req.headers.authorization;
     if(!bearer || !bearer.startsWith('Bearer ')){

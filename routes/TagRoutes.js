@@ -1,6 +1,6 @@
 const express = require('express');
 const router = express.Router();
-const { Tag } = require('../Model/Index'); // Assure-toi que ce chemin est bon
+const { Tag } = require('../Model'); // Assure-toi que ce chemin est bon
 
 // GET — afficher tous les tags
 router.get('/', async (req, res) => {
